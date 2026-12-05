@@ -1,0 +1,42 @@
+# 交接单服务 · 全量测试
+# 机器：Windows / Python 3.14.0 / PostgreSQL 16.9 (127.0.0.1:5547)
+# 时间：2026-12-06 04:55:04+0800 (Asia/Shanghai)
+# 命令：python -m pytest
+# 工作目录：C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2496
+------------------------------------------------------------------------------
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0
+Using --randomly-seed=1560099130
+rootdir: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2496
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.15.1, hypothesis-6.170.28, asyncio-1.5.0, cov-7.1.0, randomly-5.1.0, rerunfailures-16.7, xdist-3.8.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 59 items
+
+tests\test_handover_read.py .............                                [ 22%]
+tests\test_package_patch.py ...........                                  [ 40%]
+tests\test_crm_outbox.py .......                                         [ 52%]
+tests\test_claim_incomplete.py .....                                     [ 61%]
+tests\test_assign_scope.py ..........                                    [ 77%]
+tests\test_openapi.py ...                                                [ 83%]
+tests\test_claim_concurrency.py ...                                      [ 88%]
+tests\test_handover_return.py .......                                    [100%]
+
+============================== warnings summary ===============================
+tests/test_handover_read.py::test_soft_deleted_handover_is_hidden
+  C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_handover_read.py::test_soft_deleted_handover_is_hidden
+  C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\starlette\testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 59 passed, 2 warnings in 9.58s ========================
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+[exit code: 0]

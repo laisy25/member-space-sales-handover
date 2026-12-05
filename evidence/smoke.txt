@@ -1,0 +1,31 @@
+# 端到端冒烟：真起 uvicorn + 真打 HTTP + outbox 同步
+# 机器：Windows / Python 3.14.0 / PostgreSQL 16.9 (127.0.0.1:5547)
+# 时间：2026-12-06 04:55:13+0800 (Asia/Shanghai)
+# 命令：uvicorn handover.main:app --port 8085
+# 工作目录：C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2496
+------------------------------------------------------------------------------
+$ curl /healthz → 200 {"status":"ok","version":"0.1.0"}
+$ python scripts/smoke.py
+healthz: 200 {'status': 'ok', 'version': '0.1.0'}
+claim: 200 claimed MM-A-001
+claim again: 409 HANDOVER_ALREADY_CLAIMED
+drain: 200 {'processed': 1, 'synced': 1, 'retried': 0, 'failed': 0, 'skipped': 0, 'errors': []}
+detail crm_sync_status: synced enterprise: ENT-DEMO-0001-CT-SMOKE-1815d81f
+advisor list total: 0
+无身份头: 401 UNAUTHENTICATED
+
+✅ 冒烟通过：领取 → 并发拒绝 → outbox 同步 → CRM synced → 数据范围生效
+[exit code: 0]
+$ uvicorn 服务端日志：
+INFO:     Started server process [76768]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8085 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64329 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52929 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52929 - "POST /api/sales/handovers/1815d81f-1452-4060-8414-267a216703be/claim HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52929 - "POST /api/sales/handovers/1815d81f-1452-4060-8414-267a216703be/claim HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:52929 - "POST /internal/outbox/drain HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52929 - "GET /api/sales/handovers/1815d81f-1452-4060-8414-267a216703be HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52929 - "GET /api/sales/handovers HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52929 - "GET /api/sales/handovers HTTP/1.1" 401 Unauthorized

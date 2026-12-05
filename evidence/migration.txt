@@ -1,0 +1,31 @@
+# Alembic 迁移在全新库上的 upgrade / downgrade / upgrade
+# 机器：Windows / Python 3.14.0 / PostgreSQL 16.9 (127.0.0.1:5547)
+# 时间：2026-12-06 04:55:06+0800 (Asia/Shanghai)
+# 命令：python -m alembic upgrade head（库 handover2496_evidence）
+# 工作目录：C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2496
+------------------------------------------------------------------------------
+$ python -m alembic upgrade head
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_handover, 0001：交接单、outbox、CRM 尝试流水、站内通知。
+[exit code: 0]
+$ 迁移后 public schema 表：alembic_version, crm_sync_attempts, handover_outbox, notifications, sales_handovers
+$ python -m alembic current
+0001_handover (head)
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+[exit code: 0]
+$ python -m alembic downgrade base
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 0001_handover -> , 0001：交接单、outbox、CRM 尝试流水、站内通知。
+[exit code: 0]
+$ 回滚后业务表：（空）
+$ python -m alembic upgrade head（再次）
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_handover, 0001：交接单、outbox、CRM 尝试流水、站内通知。
+[exit code: 0]
+$ 再次迁移后 public schema 表：alembic_version, crm_sync_attempts, handover_outbox, notifications, sales_handovers
+$ 自建索引：ix_crm_sync_attempts_handover, ix_handover_outbox_due, ix_notifications_recipient, ix_sales_handovers_advisor, ix_sales_handovers_manager, ix_sales_handovers_scope
+$ 唯一约束：uq_crm_sync_attempt_no, uq_handover_outbox_event, uq_sales_handovers_org_contract
